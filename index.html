@@ -1,0 +1,194 @@
+<head>
+<meta charset="utf-8">
+
+<!-- Disguised preview -->
+<title>New Message</title>
+
+<!-- Makes the icon look like a normal document -->
+<link rel="icon" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<rect width='100' height='100' fill='%23ffffff'/>
+<rect x='15' y='20' width='70' height='10' fill='%23cccccc'/>
+<rect x='15' y='40' width='60' height='10' fill='%23cccccc'/>
+<rect x='15' y='60' width='50' height='10' fill='%23cccccc'/>
+</svg>">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+  background: #ffd6e0;
+  font-family: system-ui, Arial;
+  text-align: center;
+  padding-top: 8vh;
+  overflow: hidden;
+}
+
+/* ----- ENVELOPE SCREEN ----- */
+#envelope {
+  background: #fff;
+  width: 500px;
+  margin: auto;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.18);
+  border: 3px dashed #ff4d6d;
+}
+
+#openBtn {
+  margin-top: 15px;
+  padding: 12px 18px;
+  font-size: 16px;
+  border-radius: 999px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+}
+
+/* ----- GAME SCREEN ----- */
+#game {
+  display: none;   /* hidden until she clicks open */
+}
+
+.card {
+  background: white;
+  width: 560px;
+  height: 380px;
+  margin: auto;
+  padding: 24px;
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.18);
+  position: relative;
+}
+
+button {
+  padding: 12px 18px;
+  font-size: 16px;
+  border-radius: 999px;
+  border: none;
+  margin: 8px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background: white;
+  border: 2px solid #ff4d6d;
+  color: #ff4d6d;
+  position: absolute;
+  left: 300px;
+  top: 210px;
+  transition: all .18s ease;
+}
+
+#msg {
+  margin-top: 18px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* cute floating hearts */
+.heart {
+  position: fixed;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to   { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== FIRST PAGE: ENVELOPE ===== -->
+<div id="envelope">
+  <h2>💌</h2>
+
+  <h3>Message for my pook</h3>
+  <p>— from Squish</p>
+
+  <button id="openBtn">Open Message</button>
+</div>
+
+
+<!-- ===== SECOND PAGE: THE GAME ===== -->
+<div id="game">
+
+  <div class="card" id="card">
+    <h2>Dani 💘</h2>
+    <h3>Will you be my Valentine?</h3>
+
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 😔</button>
+
+    <div id="msg"></div>
+  </div>
+
+</div>
+
+
+<script>
+// ----- Envelope → Game transition -----
+document.getElementById("openBtn").onclick = function() {
+  document.getElementById("envelope").style.display = "none";
+  document.getElementById("game").style.display = "block";
+};
+
+// ----- Floating hearts background -----
+function makeHeart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = ["💖","💘","💕","💓","💞"][Math.floor(Math.random()*5)];
+  h.style.left = Math.random()*100 + "vw";
+  h.style.animationDuration = 4 + Math.random()*4 + "s";
+  document.body.appendChild(h);
+
+  setTimeout(()=>h.remove(), 8000);
+}
+setInterval(makeHeart, 600);
+
+// ----- No button chase -----
+const no = document.getElementById("no");
+const card = document.getElementById("card");
+
+card.addEventListener("mousemove", (e) => {
+  const r = no.getBoundingClientRect();
+  const c = card.getBoundingClientRect();
+
+  const bx = r.left + r.width/2;
+  const by = r.top + r.height/2;
+
+  const dist = Math.hypot(e.clientX - bx, e.clientY - by);
+
+  if (dist < 120) {
+    let x = Math.random() * (c.width - r.width);
+    let y = Math.random() * (c.height - r.height);
+
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+  }
+});
+
+// ----- YES result -----
+const yes = document.getElementById("yes");
+const msg = document.getElementById("msg");
+
+yes.onclick = () => {
+  msg.innerHTML = "YAY!! I LOVE MY POOK 😘";
+  no.style.display = "none";
+  document.body.style.background =
+    "linear-gradient(135deg,#ff8fab,#ff4d6d)";
+};
+</script>
+
+</body>
+</html>
